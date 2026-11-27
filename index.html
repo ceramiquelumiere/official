@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<!-- ══════════════════════════════════════════════════════════════════════
+     CÉRAMIQUE & LUMIÈRE — PAGE (index.html)
+     Ce fichier contient les TEXTES et la STRUCTURE de la page.
+     Le design est dans index.css, les comportements dans index.js.
+
+     COMMENT MODIFIER UN TEXTE
+     Chaque texte traduisible existe en deux versions :
+       data-fr="…"  → version française
+       data-en="…"  → version anglaise
+     Le texte écrit entre les balises doit être identique à data-fr.
+     Pour changer un texte : modifiez les TROIS endroits (data-fr, data-en
+     et le texte visible).
+
+     SOMMAIRE
+       1. Barre du haut        6. Événements
+       2. Menu du téléphone    7. Questions fréquentes (FAQ)
+       3. Accueil              8. Contact
+       4. L’artiste            9. Pied de page
+       5. Galerie (photos)
+     ══════════════════════════════════════════════════════════════════════ -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Céramique &amp; Lumière — Porcelaine faite main, Paris</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Jost:wght@300;400;500&family=Whisper&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="index.css">
+<link rel="shortcut icon" type="x-icon" href="photos/240610_ logo_1 - Copy.png">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     1. BARRE DU HAUT (nom du site, liens, bouton FR/EN, bouton menu)
+     Les 4 liens sont aussi répétés dans le menu du téléphone (section 2).
+     ══════════════════════════════════════════════════════════════════════ -->
+<header><div class="wrap"><nav>
+<a class="brand" href="#top">Céramique <span>&amp;</span> Lumière</a>
+<div class="links">
+<a href="#about" data-fr="L’artiste" data-en="The artist">L’artiste</a>
+<a href="#gallery" data-fr="Galerie" data-en="Gallery">Galerie</a>
+<a href="#events" data-fr="Événements" data-en="Events">Événements</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</div>
+<div class="tools">
+<button class="lang" id="lang" aria-label="Changer de langue / Switch language">EN</button>
+<button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</div></nav></div>
+</header>
+<!-- ══════════════════════════════════════════════════════════════════════
+     2. MENU DU TÉLÉPHONE (plein écran, s’ouvre avec les 3 traits)
+     Si vous ajoutez un lien dans la barre du haut, ajoutez-le aussi ici.
+     ══════════════════════════════════════════════════════════════════════ -->
+<div class="menu" id="menu">
+<a href="#about" data-fr="L’artiste" data-en="The artist">L’artiste</a>
+<a href="#gallery" data-fr="Galerie" data-en="Gallery">Galerie</a>
+<a href="#events" data-fr="Événements" data-en="Events">Événements</a>
+<a href="#faq" data-fr="FAQ" data-en="FAQ">FAQ</a>
+<a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
+<i class="sep"></i>
+<small>Paris · France</small>
+</div>
+
+<main id="top">
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     3. ACCUEIL (bouquet en fond, logo, titre, bouton)
+     Photo du bouquet : photos/IMG_6061_1171_.PNG
+     Logo : photos/240610__logo_1_-_Copy.png
+     ══════════════════════════════════════════════════════════════════════ -->
+<div class="hero"><img class="hero-flowers" src="photos/IMG_6061[1171].PNG" alt="Bouquet de fleurs en porcelaine blanche" width="1134" height="1084" fetchpriority="high"><div class="wrap">
+<img class="logo" src="photos/240610_ logo_1 - Copy.png" alt="Logo Céramique &amp; Lumière" width="500" height="250">
+<div class="eyebrow" data-fr="Pièces uniques · Faites main · Paris" data-en="Unique pieces · Handmade · Paris">Pièces uniques · Faites main · Paris</div>
+<h1 data-fr="Quand la porcelaine<br>rencontre la <em>lumière</em>" data-en="Where porcelain<br>meets <em>light</em>">Quand la porcelaine<br>rencontre la <em>Lumière</em></h1>
+<p data-fr="Sculptures en porcelaine inspirées par la nature, façonnées une à une à la main. La lumière traverse leurs parois les plus fines." data-en="Porcelain sculptures inspired by nature, shaped one by one by hand. Light passes through their thinnest walls.">Sculptures en porcelaine inspirées par la nature, façonnées une à une à la main. La lumière traverse leurs parois les plus fines.</p>
+<a class="btn" href="#gallery" data-fr="Voir la galerie" data-en="View the gallery">Voir la galerie</a>
+</div></div>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     4. L’ARTISTE (présentation + Blanc / Couleur / Blanc & or)
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="about" class="alt"><div class="wrap">
+<div class="title"><div class="eyebrow" data-fr="L’artiste" data-en="The artist">L’artiste</div><h2 data-fr="Marie Hélène, sculptrice de porcelaine" data-en="Marie Hélène, porcelain sculptor">Marie Hélène, sculptrice de porcelaine</h2></div>
+<div class="about"><div class="about-text">
+<p class="lead" data-fr="Mon travail s’inspire avant tout de la nature, si riche en couleurs, en formes et en capacités d’adaptation." data-en="My work is inspired first and foremost by nature, so rich in colors, shapes and adaptive capacities.">Mon travail s’inspire avant tout de la nature, si riche en couleurs, en formes et en capacités d’adaptation.</p>
+<p data-fr="J’aime raconter et partager une belle histoire : celle de mon émerveillement devant cette nature, sa beauté et son ingéniosité. Chaque création est unique, chaque élément façonné à la main, sans répétition mécanique comme dans le moulage. Je ne cherche pas la perfection photographique, mais l’émotion." data-en="I love telling and sharing a beautiful story: that of my wonderment at nature, its beauty and its ingenuity. Each creation is unique, each element shaped by hand, with no mechanical repetition as in casting. I do not seek photographic perfection, but emotion.">J’aime raconter et partager une belle histoire : celle de mon émerveillement devant cette nature, sa beauté et son ingéniosité. Chaque création est unique, chaque élément façonné à la main, sans répétition mécanique comme dans le moulage. Je ne cherche pas la perfection photographique, mais l’émotion.</p>
+<p data-fr="Diplômée de l’École Nationale Supérieure des Beaux-Arts (ENSBA) de Paris. Hommage à mon regretté directeur de mémoire, le professeur Ricardo Licata, enseignant remarquable, attentif à ses élèves." data-en="Graduate of the École Nationale Supérieure des Beaux-Arts (ENSBA) in Paris. In tribute to my late thesis advisor, Professor Ricardo Licata, a remarkable teacher, attentive to his students.">Diplômée de l’École Nationale Supérieure des Beaux-Arts (ENSBA) de Paris. Hommage à mon regretté directeur de mémoire, le professeur Ricardo Licata, enseignant remarquable, attentif à ses élèves.</p>
+</div>
+<div class="pillars">
+<div class="pillar"><h3 data-fr="Blanc" data-en="White">Blanc</h3><p data-fr="Toutes les nuances de transparence font vibrer la matière. L’absence de couleur laisse place à l’imagination." data-en="All the nuances of transparency make the material vibrate. The absence of color leaves room for imagination.">Toutes les nuances de transparence font vibrer la matière. L’absence de couleur laisse place à l’imagination.</p></div>
+<div class="pillar"><h3 data-fr="Couleur" data-en="Color">Couleur</h3><p data-fr="Certaines pièces sont colorées, la couleur étant une interprétation." data-en="Some pieces are colored, color being an interpretation.">Certaines pièces sont colorées, la couleur étant une interprétation.</p></div>
+<div class="pillar"><h3 data-fr="Blanc &amp; or" data-en="White &amp; gold">Blanc &amp; or</h3><p data-fr="Une porcelaine de grande finesse, rehaussée d’or." data-en="A porcelain of great finesse, enhanced with gold.">Une porcelaine de grande finesse, rehaussée d’or.</p></div>
+</div></div></div></section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     5. GALERIE (les photos des créations)
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="gallery"><div class="wrap">
+<div class="title"><div class="eyebrow" data-fr="Galerie" data-en="Gallery">Galerie</div><h2 data-fr="Créations" data-en="Creations">Créations</h2></div>
+<div class="grid" id="grid">
+
+  <!-- ╭─ POUR AJOUTER UNE PHOTO (rien d’autre à modifier) ─────────────────╮
+         1. Mettre votre photo dans le dossier « photos ».
+         2. Copier UNE ligne <button class="tile" …></button> ci-dessous,
+            collez-la où vous voulez (l’ordre ici = l’ordre sur le site),
+            puis changez les 5 valeurs :
+              data-photo     → nom du fichier       (ex. photos/mon_vase.jpg)
+              data-titre     → titre en français
+              data-titre-en  → titre en anglais     (facultatif)
+              data-type      → catégorie en français (ex. Bouquet)
+              data-type-en   → catégorie en anglais  (facultatif)
+         Pour SUPPRIMER une photo : effacez sa ligne.
+         Les noms de fichiers doivent être EXACTEMENT ceux du dossier photos
+       (majuscules, tirets bas et extension comprises : .jpg ≠ .JPG).
+       Conseil : évitez les accents et les espaces dans les noms de fichiers.
+       ╰────────────────────────────────────────────────────────────────────╯ -->
+  <button class="tile" type="button" data-photo="photos/bouquet_9.jpg" data-titre="Duo de Roses" data-titre-en="Duo Roses" data-type="Composition Bouquet" data-type-en="Sculpture"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_14.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Bouquet" data-type-en="Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/luminaire_3.jpg" data-titre="Sculpture Lumineuse" data-titre-en="Light Sculpture" data-type="H:32cm x L:17cm" data-type-en="H:32cm x L:17cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/luminaire_1.jpg" data-titre="Sculpture Lumineuse" data-titre-en="Light Sculpture" data-type="H:24cm x L:15cm" data-type-en="H:24cm x L:15cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_13.jpg" data-titre="Fleurs en Couleur, Composition Florale" data-titre-en="Flower Hues, Floral Composition" data-type="Peinture sur porcelaine, Deuxième cuisson" data-type-en="Porcelain Painting, Second Firing"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_noir_blanc.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Noir et Blanc" data-type-en="Black and White"></button>
+
+  <button class="tile" type="button" data-photo="photos/bol_1.jpg" data-titre="Composition Florale dans Coupe" data-titre-en=" Floral Bowl Arrangement" data-type="H:10cm L:17cm" data-type-en="H:10cm x L:17cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/bol_2.jpg" data-titre="Composition Florale dans Coupe" data-titre-en="Floral Bowl Arrangement" data-type="H:10cm x L:17cm" data-type-en="H:10cm x L:17cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_1.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Grand Bouquet" data-type-en="Large Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_7.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Grand Bouquet" data-type-en="Large Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_3.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Grand Bouquet" data-type-en="Large Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_10.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Grand Bouquet" data-type-en="Large Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_4.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Bouquet de Tulipes" data-type-en="Bouquet of Tulips"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_5.jpg" data-titre="Composition Florale" data-titre-en="Floral Composition" data-type="Bouquet de Tulipes" data-type-en="Bouquet of Tulips"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_coloré_3.jpeg" data-titre="Fleurs en Couleur, Composition sur Table" data-titre-en="Flower Hues, Table Arrangement" data-type="Peinture sur porcelaine, Deuxième cuisson" data-type-en="Porcelain Painting, Second Firing"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_11.jpg" data-titre="Composition Florale" data-titre-en="Floral Table Centrepiece"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_6.jpg" data-titre="Composition Florale" data-titre-en="Floral Table Centrepiece"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_coloré_1.jpeg" data-titre="Fleurs en Couleur" data-titre-en="Flower Hues, Table Arrangement"</button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_coloré_2.jpeg" data-titre="Fleurs en Couleur" data-titre-en="Flower Hues, Table Arrangement"</button>
+
+  <button class="tile" type="button" data-photo="photos/presentation_1.jpg" data-titre="Présentation I" data-titre-en="Presentation I" data-type="Composition Florale" data-type-en="Floral Bouquet"></button>
+
+  <button class="tile" type="button" data-photo="photos/bouquet_blanc_1.jpeg" data-titre="Présentation II" data-titre-en="Presentation II" data-type="Composition Florale" data-type-en="Floral Composition"></button>
+
+  <button class="tile" type="button" data-photo="photos/Luminaire_circulaire_1.jpeg" data-titre="Disque Lumineux, Décors en Relief" data-titre-en="Luminous Disc, Embossed Details" data-type="L:33cm. éteint" data-type-en="L:33cm. Without Light"></button>
+
+  <button class="tile" type="button" data-photo="photos/Luminaire_circulaire_allumé_1.jpeg" data-titre="Disque Lumineux, Décors en Relief" data-titre-en="Luminous Disc, Embossed Details" data-type="L:33cm. Allumé" data-type-en="L:33cm. With Light"></button>
+
+  <button class="tile" type="button" data-photo="photos/Luminaire_circulaire_2.jpeg" data-titre="Disque Lumineux, Décors en Relief" data-titre-en="Luminous Disc, Embossed Details" data-type="L:33cm. éteint" data-type-en="L:33cm. Without Light"></button>
+
+  <button class="tile" type="button" data-photo="photos/Luminaire_circulaire_allumé_2.jpeg" data-titre="Disque Lumineux, Décors en Relief" data-titre-en="Luminous Disc, Embossed Details" data-type="L:33cm. Allumé" data-type-en="L:33cm. With Light"></button>
+
+  <button class="tile" type="button" data-photo="photos/pendentif_2.jpg" data-titre="Pendentifs" data-titre-en="Pendants" data-type="Bijoux" data-type-en="Jewels"></button>
+
+  <button class="tile" type="button" data-photo="photos/pendentif_1.jpg" data-titre="Pendentifs" data-titre-en="Pendants" data-type="Bijoux" data-type-en="Jewels"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufB_6.jpg" data-titre="Jardin d’Hiver" data-titre-en="Winter Garden" data-type="H:12cm x L:11cm" data-type-en="H:12cm x L:11cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufB_1.jpg" data-titre="Oeuf Blanc I" data-titre-en="White Egg I" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufB_2.jpg" data-titre="Oeuf Blanc II" data-titre-en="White Egg II" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufB_3.jpg" data-titre="Oeuf Blanc III" data-titre-en="White Egg III" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufB_4.jpg" data-titre="Oeuf Blanc IV" data-titre-en="White Egg IV" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufC_1.jpg" data-titre="Oeuf Coloré I" data-titre-en="Colored Egg I" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+
+  <button class="tile" type="button" data-photo="photos/oeufC_2.jpg" data-titre="Oeuf Coloré II" data-titre-en="Colored Egg II" data-type="H:7,5cm x L:4,5cm" data-type-en="H:7,5cm x L:4,5cm"></button>
+</div>
+</div></section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     6. ÉVÉNEMENTS
+     ══════════════════════════════════════════════════════════════════════ -->
+<section class="alt" id="events"><div class="wrap events">
+<div class="title title--compact"><div class="eyebrow" data-fr="Événements" data-en="Events">Événements</div><h2 data-fr="Rencontres &amp; expositions" data-en="Meetings &amp; exhibitions">Rencontres &amp; expositions</h2></div>
+<div class="box" data-fr="Les prochaines dates seront annoncées ici et sur Instagram." data-en="Upcoming dates will be announced here and on Instagram.">Les prochaines dates seront annoncées ici et sur Instagram.</div>
+</div></section>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     7. QUESTIONS FRÉQUENTES (FAQ)
+     Pour ajouter une question : copiez un bloc <details>…</details>.
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="faq"><div class="wrap faq">
+<div class="title"><div class="eyebrow">FAQ</div><h2 data-fr="Questions fréquentes" data-en="Frequently asked">Questions fréquentes</h2></div>
+<details><summary data-fr="Les pièces sont-elles uniques ?" data-en="Are the pieces unique?">Les pièces sont-elles uniques ?</summary><p data-fr="Oui. Chaque élément est modelé à la main : aucune pièce n’est la copie exacte d’une autre." data-en="Yes. Each element is hand-modeled: no piece is an exact copy of another.">Oui. Chaque élément est modelé à la main : aucune pièce n’est la copie exacte d’une autre.</p></details>
+
+<details><summary data-fr="Quel est le temps nécessaire à la réalisation d'une fleur sculptée ?" data-en="How long does it take to create a sculpted porcelain flower?"> Quel est le temps nécessaire à la réalisation d'une fleur sculptée ?</summary>
+<p data-fr="Même une petite fleur en porcelaine demande du temps et de la patience. Selon sa taille et sa complexité, sa réalisation peut prendre de 1 heure à 5 heures, voire bien davantage.
+À cela s'ajoute le temps de séchage, qui peut varier d'une journée à une semaine selon la taille de la pièce.
+Vient ensuite la première cuisson, avec sa montée en température et son refroidissement, un cycle qui peut facilement durer entre 10 et 12 heures.
+Pour les sculptures colorées, il faut également compter le travail de peinture sur porcelaine, suivi d'une nouvelle cuisson.
+Chaque pièce est unique : chaque pétale est façonné puis appliqué individuellement, un à un.
+C'est aussi ce qui rend un bouquet si particulier : comme dans la nature, aucune fleur n'est identique à une autre. Chacune possède sa propre personnalité." 
+data-en="Even a small porcelain flower requires time and patience. Depending on its size and complexity, it can take anywhere from one to five hours to make, sometimes considerably longer.
+On top of this, there is the drying time, which can vary from one day to a week depending on the size of the sculpture.
+Then comes the first firing, including the gradual rise in temperature and the cooling process. This entire cycle can easily take between 10 and 12 hours.
+For colored sculptures, additional time is needed for porcelain painting, followed by another firing.
+Every piece is unique: each petal is individually shaped and carefully attached, one by one.
+This is also what makes a bouquet so special: just as in nature, no two flowers are exactly alike. Each has its own personality.
+">Même une petite fleur en porcelaine demande du temps et de la patience. Selon sa taille et sa complexité, sa réalisation peut prendre de 1 heure à 5 heures, voire bien davantage.
+À cela s'ajoute le temps de séchage, qui peut varier d'une journée à une semaine selon la taille de la pièce.
+Vient ensuite la première cuisson, avec sa montée en température et son refroidissement, un cycle qui peut facilement durer entre 10 et 12 heures.
+Pour les sculptures colorées, il faut également compter le travail de peinture sur porcelaine, suivi d'une nouvelle cuisson.
+Chaque pièce est unique : chaque pétale est façonné puis appliqué individuellement, un à un.
+C'est aussi ce qui rend un bouquet si particulier : comme dans la nature, aucune fleur n'est identique à une autre. Chacune possède sa propre personnalité.</p></details>
+
+<details><summary data-fr="Quelle est la différence entre une fleur moulée et une fleur façonnée à la main ?" data-en="What is the difference between a molded flower and a hand-sculpted flower?">Quelle est la différence entre une fleur moulée et une fleur façonnée à la main ?</summary>
+<p data-fr="La différence se remarque notamment dans la finesse et la légèreté de la sculpture.
+Sur une fleur façonnée à la main, le regard peut généralement passer entre les pétales, jusqu'à leur base. L'ensemble conserve ainsi un aspect aérien et délicat.
+Je travaille également mes fleurs jusque dans leur partie inférieure. À l'inverse, dans certaines réalisations moulées, le dessous de la pièce est peu travaillé, voire coupé de manière plus sommaire.
+Les pétales sont souvent plus épais, moins nombreux, et la base peut être pleine, donnant l'impression que les pétales sont réunis en une seule masse.
+Ce sont tout simplement deux approches et deux techniques différentes. La sculpture façonnée à la main permet notamment un travail de détail et une liberté de création qui donnent à chaque fleur son caractère unique." 
+data-en="The difference can be seen in the delicacy and lightness of the sculpture.
+With a hand-sculpted flower, you can generally see through the spaces between the petals, all the way down to their base. This gives the flower an airy, delicate appearance.
+I also work on my flowers all the way down to their underside. In contrast, with some molded pieces, the underside is often left unfinished or roughly cut.
+The petals are generally thicker and fewer in number, and the base can be solid, making the petals look as though they have been joined together into a single mass.
+These are simply two different approaches and techniques. Hand-sculpting allows for a greater level of detail and creative freedom, giving each flower its own unique character.">La différence se remarque notamment dans la finesse et la légèreté de la sculpture.
+Sur une fleur façonnée à la main, le regard peut généralement passer entre les pétales, jusqu'à leur base. L'ensemble conserve ainsi un aspect aérien et délicat.
+Je travaille également mes fleurs jusque dans leur partie inférieure. À l'inverse, dans certaines réalisations moulées, le dessous de la pièce est peu travaillé, voire coupé de manière plus sommaire.
+Les pétales sont souvent plus épais, moins nombreux, et la base peut être pleine, donnant l'impression que les pétales sont réunis en une seule masse.
+Ce sont tout simplement deux approches et deux techniques différentes. La sculpture façonnée à la main permet notamment un travail de détail et une liberté de création qui donnent à chaque fleur son caractère unique.
+</p></details>
+
+<details><summary data-fr="Quel type de porcelaine est utilisé ?" data-en="What type of porcelain do you use?" >Quel type de porcelaine est utilisé ?</summary>
+<p data-fr="Je travaille beaucoup avec la porcelaine blanche australienne « Southern Ice », que j'apprécie particulièrement pour sa plasticité, sa blancheur et sa translucidité lorsqu'elle est travaillée en finesse.
+Il n'existe cependant pas de terre meilleure qu'une autre. Chacune possède ses propres caractéristiques. Il faut les découvrir et les tester pour trouver celle qui correspond le mieux à sa pratique et au résultat recherché." 
+data-en="I mainly work with Australian white porcelain called Southern Ice, which I particularly appreciate for its plasticity, whiteness and translucency when worked very thinly.
+However, there is no such thing as one clay body being better than another. Each has its own characteristics. It is a matter of discovering and experimenting with different types of clay to find the one that best suits your working process and the results you wish to achieve.
+">Je travaille beaucoup avec la porcelaine blanche australienne « Southern Ice », que j'apprécie particulièrement pour sa plasticité, sa blancheur et sa translucidité lorsqu'elle est travaillée en finesse.
+Il n'existe cependant pas de terre meilleure qu'une autre. Chacune possède ses propres caractéristiques. Il faut les découvrir et les tester pour trouver celle qui correspond le mieux à sa pratique et au résultat recherché.
+</p></details>
+
+<details><summary data-fr="Quelle technique de sculpture utilisez-vous ?" data-en="What sculpting techniques do you use?">Quelle technique de sculpture utilisez-vous ?</summary><p data-fr="Je privilégie principalement le façonnage à la main, mais je pense que tout mérite d'être expérimenté et testé.
+J'utilise des outils destinés à la poterie, des pinceaux, mais aussi des objets détournés de leur usage premier : brosses à dents, petits outils de bricolage et bien d'autres encore.
+La recherche et l'expérimentation font partie intégrante de mon travail." 
+data-en="I mainly favor hand-building and shaping, although I believe everything is worth experimenting with and trying out.
+I use traditional pottery tools and brushes, but also everyday objects adapted for a different purpose, such as toothbrushes, small DIY tools and many other things.
+Research and experimentation are an integral part of my creative process.
+">Je privilégie principalement le façonnage à la main, mais je pense que tout mérite d'être expérimenté et testé.
+J'utilise des outils destinés à la poterie, des pinceaux, mais aussi des objets détournés de leur usage premier : brosses à dents, petits outils de bricolage et bien d'autres encore.
+La recherche et l'expérimentation font partie intégrante de mon travail.</p></details>
+
+<details><summary data-fr="Est-il possible de suivre des cours ou d'apprendre cette technique ?" data-en="Is it possible to take classes or learn this technique?">Est-il possible de suivre des cours ou d'apprendre cette technique ?</summary>
+<p data-fr="C'est un projet que j'aimerais développer à l'avenir.
+J'envisage notamment de créer un livre ou un format en ligne dans lequel je pourrais partager mes techniques, mes expériences et toutes ces petites astuces accumulées au fil du temps.
+C'est un projet qui demande lui aussi du temps, mais que j'espère pouvoir concrétiser.
+En attendant, j'envisage également de partager quelques conseils et découvertes sur Instagram." 
+data-en="This is something I would like to develop in the future.
+I am considering creating a book or an online resource where I could share my techniques, experiences and all the little tips and tricks I have gathered over time.
+It is a project that will require time too, but one I hope to bring to life.
+In the meantime, I am also thinking of sharing some tips and discoveries on Instagram.">C'est un projet que j'aimerais développer à l'avenir.
+J'envisage notamment de créer un livre ou un format en ligne dans lequel je pourrais partager mes techniques, mes expériences et toutes ces petites astuces accumulées au fil du temps.
+C'est un projet qui demande lui aussi du temps, mais que j'espère pouvoir concrétiser.
+En attendant, j'envisage également de partager quelques conseils et découvertes sur Instagram.</p></details>
+
+<details><summary data-fr="À quelles occasions peut-on offrir ou exposer ces sculptures ?" data-en="What occasions are these sculptures intended for?"> À quelles occasions peut-on offrir ou exposer ces sculptures ?</summary>
+<p data-fr="Mes créations sont avant tout réalisées pour le plaisir des yeux. Elles sont destinées à apporter une présence, une ambiance ou une touche de poésie dans un intérieur, mais aussi à être offertes.
+Certaines personnes ont choisi de les intégrer à un hommage ou à une commémoration, en les déposant notamment sur une urne funéraire.
+La porcelaine est un matériau qui traverse le temps et conserve durablement sa beauté.
+À chacun de trouver la place et la signification qu'il souhaite donner à ces créations." 
+data-en="My creations are first and foremost made to be enjoyed visually. They are intended to bring character, atmosphere or a touch of poetry to an interior, and can also make thoughtful gifts.
+Some people have chosen to incorporate them into a tribute or memorial, placing them, for example, on a funeral urn.
+Porcelain is a material that stands the test of time and retains its beauty for generations.
+Everyone can find their own place and meaning for these creations."> Mes créations sont avant tout réalisées pour le plaisir des yeux. Elles sont destinées à apporter une présence, une ambiance ou une touche de poésie dans un intérieur, mais aussi à être offertes.
+Certaines personnes ont choisi de les intégrer à un hommage ou à une commémoration, en les déposant notamment sur une urne funéraire.
+La porcelaine est un matériau qui traverse le temps et conserve durablement sa beauté.
+À chacun de trouver la place et la signification qu'il souhaite donner à ces créations.
+</p></details>
+
+<details><summary data-fr="La porcelaine est-elle fragile ?" 
+data-en="Is porcelain fragile?">La porcelaine est-elle fragile ?</summary>
+<p data-fr="La porcelaine, une fois cuite, est un matériau solide et durable, et écologique. Elle ne se décompose pas ni n’émet de substance dans l’air.
+Ces sculptures, une fois installées en bouquet, soliflore ou posée en objet décoratif, vivront presque éternellement.
+Cependant, à l’image d’un smartphone, si vous le faites tomber sur du carrelage, il y a de fortes possibilités pour qu’il se casse.
+Les sculptures ne sont pas faites pour être manipulées régulièrement, mais plutôt pour être admirées et profiter longtemps de leur présence." 
+data-en="Once fired, porcelain is a strong and durable material. It is also an environmentally friendly material: it does not decompose or release substances into the air.
+Once arranged in a bouquet, displayed in a bud vase or placed as a decorative object, these sculptures can last almost indefinitely.
+However, just like a smartphone, if you drop one onto a tiled floor, there is a very good chance it will break!
+These sculptures are not designed to be handled regularly, but rather to be admired and enjoyed for many years.">La porcelaine, une fois cuite, est un matériau solide et durable, et écologique. Elle ne se décompose pas ni n’émet de substance dans l’air.
+Ces sculptures, une fois installées en bouquet, soliflore ou posée en objet décoratif, vivront presque éternellement.
+Cependant, à l’image d’un smartphone, si vous le faites tomber sur du carrelage, il y a de fortes possibilités pour qu’il se casse.
+Les sculptures ne sont pas faites pour être manipulées régulièrement, mais plutôt pour être admirées et profiter longtemps de leur présence.
+</p></details>
+
+<details><summary data-fr="Comment entretenir une fleur en porcelaine ?" data-en=" How should I care for a porcelain flower?">Comment entretenir une fleur en porcelaine ?</summary>
+<p data-fr="La porcelaine ne demande pas d'entretien particulier. Elle ne craint pas le temps et conserve durablement sa blancheur et son aspect.
+Pour enlever la poussière, un pinceau doux ou un petit souffle d'air suffit généralement. Il vaut mieux éviter les gestes brusques.
+Il est aussi possible de les tremper dans de l’eau savonneuse chaude, posée sur une éponge ou de passer un jet d’eau chaude dessus ensuite puis les laisser sécher à l’air libre ou utiliser un sèche cheveux.
+La délicatesse reste le meilleur moyen de préserver leur finesse." 
+data-en="Porcelain requires very little maintenance. It is unaffected by the passage of time and retains its whiteness and appearance over the years.
+To remove dust, a soft brush or a gentle puff of air is usually sufficient. It is best to avoid sudden or rough movements.
+It is also possible to immerse the flowers in warm, soapy water, placing them on a sponge, or to rinse them under a stream of warm water. They can then be left to air-dry or dried using a hairdryer.
+Gentle handling is still the best way to preserve their delicate appearance.">La porcelaine ne demande pas d'entretien particulier. Elle ne craint pas le temps et conserve durablement sa blancheur et son aspect.
+Pour enlever la poussière, un pinceau doux ou un petit souffle d'air suffit généralement. Il vaut mieux éviter les gestes brusques.
+Il est aussi possible de les tremper dans de l’eau savonneuse chaude, posée sur une éponge ou de passer un jet d’eau chaude dessus ensuite puis les laisser sécher à l’air libre ou utiliser un sèche cheveux.
+La délicatesse reste le meilleur moyen de préserver leur finesse.
+</p></details>
+
+<details><summary data-fr="Quelles précautions prendre pour installer les fleurs dans un vase et composer un bouquet ?" data-en="What precautions should I take when arranging the flowers in a vase to create a bouquet?"> Quelles précautions prendre pour installer les fleurs dans un vase et composer un bouquet ?</summary>
+<p data-fr="Mes conseils :
+Il est préférable de les installer une à une en les tenant par la tige, dans une mousse que l’on trouve chez les fleuristes ou sur internet. Ainsi elles garderont leurs place et ne bougeront plus.
+Pour être plus à l’aise, je les installe avec une protection légère que j’enlève une fois le bouquet réalisé. Pour cela, je peux utiliser une partie de la protection d’ origine.
+Elles peuvent être installées très proches les unes des autres délicatement comme avec de vraies fleurs. Penser à les installer dans un vase stable." 
+data-en="Here are a few tips:
+It is best to arrange the flowers one at a time, holding each one by its stem, in floral foam, which is available from florists or online. This will keep them securely in place and prevent them from moving.
+For easier handling, I arrange them with a light protective covering, which I remove once the bouquet is complete. For this purpose, I can reuse part of the original protective packaging.
+Just like real flowers, they can be placed close together, taking care when positioning them.
+Remember to choose a stable vase.">Mes conseils :
+Il est préférable de les installer une à une en les tenant par la tige, dans une mousse que l’on trouve chez les fleuristes ou sur internet. Ainsi elles garderont leurs place et ne bougeront plus.
+Pour être plus à l’aise, je les installe avec une protection légère que j’enlève une fois le bouquet réalisé. Pour cela, je peux utiliser une partie de la protection d’ origine.
+Elles peuvent être installées très proches les unes des autres délicatement comme avec de vraies fleurs. Penser à les installer dans un vase stable.
+</p></details>
+
+<details><summary data-fr="Où peut-on découvrir et acheter mes créations ?" data-en="Where can I discover and purchase your creations?">Où peut-on découvrir et acheter mes créations ?</summary>
+<p data-fr="Je privilégie la vente de mes créations à l'occasion d'expositions et de salons, qui sont aussi de belles occasions de faire découvrir mon travail et d'échanger avec vous (se reporter à la rubrique ‘événements de mon site’ pour connaître les prochaines expositions).
+Certaines pièces sont également disponibles à la vente directement sur mon site internet, au fil de mes réalisations."
+data-en="I mainly sell my creations at exhibitions and craft fairs, which are also wonderful opportunities to introduce my work and meet people in person.
+For upcoming events, please visit the Events section of my website.
+Some pieces are also available to purchase directly through my website, depending on what I have created and what is currently available.">Je privilégie la vente de mes créations à l'occasion d'expositions et de salons, qui sont aussi de belles occasions de faire découvrir mon travail et d'échanger avec vous (se reporter à la rubrique ‘événements de mon site’ pour connaître les prochaines expositions).
+Certaines pièces sont également disponibles à la vente directement sur mon site internet, au fil de mes réalisations.
+</p></details>
+</div></section>
+
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     8. CONTACT
+     ══════════════════════════════════════════════════════════════════════ -->
+<section id="contact" class="alt"><div class="wrap contact">
+<div class="eyebrow">Contact</div>
+<p class="contact-lead" data-fr="Un projet, une question, une pièce qui vous attire ?" data-en="A project, a question, a piece that catches your eye?">Un projet, une question, une pièce qui vous attire ?</p>
+<a class="mail" href="mailto:ceramiquelumiere@gmail.com">ceramiquelumiere@gmail.com</a>
+<p class="contact-place">Paris, France · <a href="https://www.instagram.com/ceramiquelumiere/" target="_blank" rel="noopener">Instagram</a></p>
+</div></section>
+</main>
+
+<!-- ══════════════════════════════════════════════════════════════════════
+     9. PIED DE PAGE
+     ══════════════════════════════════════════════════════════════════════ -->
+<footer><div class="wrap">
+© 2026 Céramique &amp; Lumière — <span data-fr="Fait par Léa LDC" data-en="Made by Léa LDC">Fait par Léa LDC</span><br>
+<a href="#" data-fr="Politique de confidentialité" data-en="Privacy policy">Politique de confidentialité</a>
+<a href="#" data-fr="Conditions d’utilisation" data-en="Terms of service">Conditions d’utilisation</a>
+</div></footer>
+
+<!-- Comportements du site (langue, menu, FAQ, galerie) -->
+<script src="index.js"></script>
+</body>
+</html>
