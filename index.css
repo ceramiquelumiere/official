@@ -1,0 +1,393 @@
+/* ==========================================================================
+   CÉRAMIQUE & LUMIÈRE — FEUILLE DE STYLE (index.css)
+   --------------------------------------------------------------------------
+   Ce fichier ne contient QUE le design : couleurs, tailles, animations.
+   Les textes sont dans index.html, les comportements dans index.js.
+
+   SOMMAIRE
+     1. Couleurs et polices (variables)   8. Galerie + agrandissement photo
+     2. Réglages de base                  9. Événements
+     3. Fond d’écran animé               10. Questions fréquentes (FAQ)
+     4. Barre du haut                    11. Contact
+     5. Bouton menu (3 traits)           12. Pied de page
+     6. Menu plein écran (mobile)        13. Version téléphone
+     7. Accueil (titre, bouquet)
+        + L’artiste
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. COULEURS ET POLICES
+   Pour changer une couleur du site : modifiez-la ICI, elle change partout.
+   ========================================================================== */
+:root{
+  --bg:#ece5db;            /* fond de la page (beige). Plus sombre : #e6ddd0 — plus clair : #f1ebe2 */
+  --surface:#f4eee6;       /* fond des zones teintées */
+  --ink:#1f1b17;           /* couleur du texte */
+  --muted:#575047;         /* texte secondaire (gris) */
+  --gold:#8f6c28;          /* doré */
+  --line:#d9cfc1;          /* fins traits */
+  --glow:rgba(255,236,190,.55);   /* halo lumineux */
+  --blobs:1;               /* intensité du fond d’écran animé (0 à 1) */
+  --fl-op:.62;             /* visibilité du bouquet en haut (0 à 1) */
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --sans:"Jost",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);      /* encoche de l’iPhone */
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Mode sombre : appliqué automatiquement si le téléphone est en mode sombre */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f0e0d;--surface:#171513;--ink:#f6f1e9;--muted:#bdb3a5;
+    --gold:#d3ad66;--line:#2c2823;--glow:rgba(211,173,102,.18);
+    --blobs:.55;--fl-op:.3;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f0e0d;--surface:#171513;--ink:#f6f1e9;--muted:#bdb3a5;
+  --gold:#d3ad66;--line:#2c2823;--glow:rgba(211,173,102,.18);
+  --blobs:.55;--fl-op:.3;
+}
+
+
+/* ==========================================================================
+   2. RÉGLAGES DE BASE (valables pour toute la page)
+   ========================================================================== */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7}
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.1;margin:0}
+a{color:inherit}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}   /* colonne centrale */
+section{padding:90px 0}                                /* espace entre sections */
+
+/* Titre de section (petit texte doré + grand titre) */
+.eyebrow{font-size:.72rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold)}
+.title{text-align:center;margin-bottom:50px}
+.title h2{font-size:clamp(2rem,5vw,3.2rem);margin-top:10px}
+.title--compact{margin-bottom:20px}
+
+/* Sections à fond légèrement teinté qui s’estompe en haut et en bas */
+.alt{background:linear-gradient(to bottom,
+      transparent 0,
+      color-mix(in srgb,var(--surface) 55%,transparent) 140px,
+      color-mix(in srgb,var(--surface) 55%,transparent) calc(100% - 140px),
+      transparent 100%)}
+
+
+/* ==========================================================================
+   3. FOND D’ÉCRAN ANIMÉ
+   Trois grandes taches de lumière floues qui dérivent lentement derrière la page.
+   Vitesse : changez 16s / 19s / 22s.  Intensité : --blobs (section 1).
+   ========================================================================== */
+html::before,body::before,body::after{
+  content:"";position:fixed;z-index:-1;pointer-events:none;
+  width:62vmax;height:62vmax;border-radius:50%;
+  opacity:var(--blobs);will-change:transform;
+}
+html::before{left:-12vmax;top:-12vmax;background:radial-gradient(circle,rgba(214,176,110,.55),transparent 66%);animation:driftA 16s ease-in-out infinite alternate}   /* dorée */
+body::before{right:-16vmax;top:22vh;background:radial-gradient(circle,rgba(236,186,166,.48),transparent 66%);animation:driftB 19s ease-in-out infinite alternate}  /* rose */
+body::after{left:6vw;bottom:-22vmax;background:radial-gradient(circle,rgba(196,212,200,.5),transparent 66%);animation:driftC 22s ease-in-out infinite alternate}    /* vert d’eau */
+@keyframes driftA{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(48vw,32vh,0) scale(1.25)}}
+@keyframes driftB{0%{transform:translate3d(0,0,0) scale(1.1)}100%{transform:translate3d(-52vw,-26vh,0) scale(.85)}}
+@keyframes driftC{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(42vw,-38vh,0) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){html::before,body::before,body::after{animation:none}}
+
+
+/* ==========================================================================
+   4. BARRE DU HAUT (nom, liens, bouton FR/EN)
+   Fond : dégradé noir transparent, texte blanc.
+   Plus léger : baissez .65 et .45.
+   ========================================================================== */
+header{
+  position:sticky;top:0;z-index:20;
+  padding-top:env(safe-area-inset-top,0px);
+  background:linear-gradient(to bottom,rgba(0,0,0,.65),rgba(0,0,0,.45));
+}
+header::after{   /* petit fondu sous la barre */
+  content:"";position:absolute;left:0;right:0;top:100%;height:40px;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(0,0,0,.45),rgba(0,0,0,0));
+  transition:opacity .4s;
+}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+
+/* Nom du site en police cursive Whisper */
+.brand{
+  font-family:"Whisper","Brush Script MT",cursive;font-size:2.2rem;line-height:1;
+  letter-spacing:0;white-space:nowrap;text-decoration:none;
+  color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.35);
+}
+.brand span{color:var(--gold)}   /* le « & » en doré */
+
+/* Liens (L’artiste, Galerie, Événements, Contact) — cachés sur téléphone */
+.links{
+  display:flex;align-items:center;gap:26px;margin-left:auto;margin-right:6px;
+  font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+}
+.links a{color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.35);text-decoration:none;transition:color .2s}
+.links a:hover{color:var(--gold)}
+
+/* Groupe de droite : bouton FR/EN + bouton menu */
+.tools{display:flex;align-items:center;gap:14px}
+.lang{
+  background:none;color:#fff;font:inherit;font-size:.72rem;letter-spacing:.15em;
+  padding:6px 12px;border:1px solid rgba(255,255,255,.45);border-radius:99px;cursor:pointer;
+}
+.lang:hover{border-color:var(--gold)}
+
+/* Quand le menu plein écran est ouvert : la barre devient transparente
+   et le texte repasse en foncé (le menu a un fond clair). */
+.menu-open header{background:transparent}
+.menu-open header::after{opacity:0}
+.menu-open header .brand{color:var(--ink);text-shadow:none}
+.menu-open header .lang{color:var(--ink);border-color:var(--line)}
+.menu-open header .burger{color:var(--ink)}
+
+
+/* ==========================================================================
+   5. BOUTON MENU (les 3 traits, visibles seulement sur téléphone)
+   Taille : width des traits (20px) et espacement (top: 11px / 17px / 23px).
+   ========================================================================== */
+.burger{
+  display:none;position:relative;width:36px;height:36px;margin-right:-8px;
+  background:none;border:0;cursor:pointer;color:#fff;
+}
+.burger:hover{color:var(--gold)}
+.burger span{   /* un trait */
+  position:absolute;left:8px;width:20px;height:1px;background:currentColor;
+  transform-origin:center;
+  transition:transform .5s cubic-bezier(.4,0,.2,1),top .5s cubic-bezier(.4,0,.2,1),opacity .3s;
+}
+.burger span:nth-child(1){top:11px}
+.burger span:nth-child(2){top:17px}
+.burger span:nth-child(3){top:23px}
+/* Menu ouvert : les 3 traits deviennent une croix */
+.menu-open .burger span:nth-child(1){top:17px;transform:rotate(45deg)}
+.menu-open .burger span:nth-child(2){top:17px;opacity:0}
+.menu-open .burger span:nth-child(3){top:17px;transform:rotate(-45deg)}
+
+
+/* ==========================================================================
+   6. MENU PLEIN ÉCRAN (téléphone)
+   Caché par défaut ; la classe « menu-open » (ajoutée par index.js) l’affiche.
+   ========================================================================== */
+.menu{
+  display:none;position:fixed;inset:0;z-index:19;
+  flex-direction:column;align-items:center;justify-content:center;
+  padding:80px 24px calc(40px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(circle at 50% 28%,var(--glow),transparent 62%),var(--bg);
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+}
+.menu a{
+  font-family:var(--serif);font-size:clamp(2.2rem,9vw,3rem);font-weight:300;
+  text-decoration:none;padding:8px 0;
+  opacity:0;transform:translateY(16px);
+  transition:opacity .6s ease,transform .6s ease,color .25s;
+}
+.menu a:hover{color:var(--gold)}
+.menu .sep{display:block;width:44px;height:1px;background:var(--gold);margin:26px 0 18px;opacity:.6}
+.menu small{color:var(--muted);letter-spacing:.32em;text-transform:uppercase;font-size:.7rem}
+
+.menu-open{overflow:hidden}                                  /* bloque le défilement derrière */
+.menu-open .menu{opacity:1;visibility:visible}
+.menu-open .menu a{opacity:1;transform:none}
+.menu-open .menu a:nth-child(1){transition-delay:.12s}       /* les liens apparaissent un par un */
+.menu-open .menu a:nth-child(2){transition-delay:.2s}
+.menu-open .menu a:nth-child(3){transition-delay:.28s}
+.menu-open .menu a:nth-child(4){transition-delay:.36s}
+.menu-open .menu a:nth-child(5){transition-delay:.44s}
+
+
+/* ==========================================================================
+   7. ACCUEIL (logo, titre, bouquet de fleurs en fond)
+   ========================================================================== */
+.hero{position:relative;text-align:center;padding:110px 0 90px;overflow-x:clip}
+.hero::before{   /* halo lumineux derrière le titre */
+  content:"";position:absolute;left:50%;top:38%;width:620px;height:620px;max-width:140vw;
+  transform:translate(-50%,-50%);
+  background:radial-gradient(circle,var(--glow),transparent 65%);pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}      /* le texte passe devant le bouquet */
+
+/* Bouquet : remonte jusque derrière la barre du haut, s’estompe vers le bas.
+   Visibilité : --fl-op (section 1). Fondu du bas : changez 55%. */
+.hero-flowers{
+  position:absolute;z-index:0;left:0;width:100%;
+  top:calc(-64px - 2 * env(safe-area-inset-top,0px));
+  height:calc(100% + 64px + 2 * env(safe-area-inset-top,0px));
+  object-fit:contain;object-position:center top;
+  pointer-events:none;user-select:none;opacity:var(--fl-op);
+  -webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 98%);
+  mask-image:linear-gradient(to bottom,#000 55%,transparent 98%);
+}
+@keyframes flowersIn{from{opacity:0}to{opacity:var(--fl-op)}}
+@media (prefers-reduced-motion:no-preference){.hero-flowers{animation:flowersIn 1.8s ease both}}   /* apparition en fondu */
+
+.logo{display:block;width:clamp(200px,34vw,300px);height:auto;margin:0 auto 48px;
+       aspect-ratio:2/1;object-fit:cover}   /* taille du logo (rogne les marges vides de l’image carrée) */
+.hero h1{font-size:clamp(2.8rem,8vw,5.6rem);margin:18px 0 20px}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p{max-width:520px;margin:0 auto 34px;color:var(--muted);font-size:1.05rem}
+
+.btn{
+  display:inline-block;padding:13px 32px;border:1px solid var(--ink);
+  text-decoration:none;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:.25s;
+}
+.btn:hover{background:var(--ink);color:var(--bg)}
+
+
+/* ==========================================================================
+   7bis. L’ARTISTE (texte + Blanc / Couleur / Blanc & or)
+   ========================================================================== */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-text p{margin:0 0 16px;color:var(--muted)}
+.about-text .lead{font-family:var(--serif);font-size:1.5rem;font-style:italic;color:var(--ink);line-height:1.4}  /* 1re phrase */
+
+/* Les trois blocs : un fil doré à gauche + une pastille qui brille */
+.pillars{display:grid;grid-template-columns:1fr;gap:30px}
+.pillar{position:relative;padding:2px 0 4px 26px}
+.pillar::before{   /* le fil doré */
+  content:"";position:absolute;left:0;top:6px;bottom:2px;width:1px;
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--gold) 75%,transparent),transparent);
+}
+.pillar::after{    /* la pastille (taille : width/height) */
+  content:"";position:absolute;left:-4px;top:22px;width:8px;height:8px;border-radius:50%;
+  box-shadow:0 0 6px 1px rgba(var(--c),.6),0 0 14px 2px rgba(var(--c),.28);
+}
+.pillar:nth-child(1){--c:255,224,150}   /* couleur de la lueur (rouge,vert,bleu) */
+.pillar:nth-child(2){--c:236,160,146}
+.pillar:nth-child(3){--c:214,168,84}
+.pillar:nth-child(1)::after{background:radial-gradient(circle at 35% 30%,#fff 0,#e9e2d6 55%,#cfc6b6 100%)}   /* Blanc : perle */
+.pillar:nth-child(2)::after{background:linear-gradient(135deg,#e8a598,#dcbd72 55%,#9fc2b0)}                   /* Couleur */
+.pillar:nth-child(3)::after{background:radial-gradient(circle at 35% 30%,#fff 0,#f1dfae 45%,#b8903f 100%)}   /* Blanc & or */
+/* La lueur pulse doucement (10 s par cycle). */
+@keyframes pillarGlow{
+  0%,100%{box-shadow:0 0 6px 1px rgba(var(--c),.6),0 0 14px 2px rgba(var(--c),.28);transform:scale(1)}
+  50%{box-shadow:0 0 11px 3px rgba(var(--c),.95),0 0 28px 8px rgba(var(--c),.42);transform:scale(1.2)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .pillar::after{animation:pillarGlow 10s ease-in-out infinite}
+  .pillar:nth-child(2)::after{animation-delay:-3.3s}    /* décalage : un tiers du cycle */
+  .pillar:nth-child(3)::after{animation-delay:-6.6s}
+}
+.pillar h3{font-family:"Whisper","Brush Script MT",cursive;font-size:2.4rem;line-height:1.1;margin-bottom:4px;color:var(--gold)}
+.pillar p{margin:0;font-family:var(--serif);font-size:1.5rem;font-style:italic;line-height:1.4;color:var(--ink)}
+
+
+/* ==========================================================================
+   8. GALERIE + AGRANDISSEMENT DES PHOTOS
+   Les photos se règlent dans index.html (une ligne = une photo).
+   Aucun changement ici n’est nécessaire pour en ajouter.
+   ========================================================================== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}      /* 3 colonnes */
+
+.tile{   /* une vignette */
+  display:block;position:relative;overflow:hidden;padding:0;border:0;
+  aspect-ratio:4/5;                      /* forme de la vignette (largeur/hauteur) */
+  background:var(--surface);cursor:pointer;
+  font:inherit;color:#fff;text-align:left;
+  transition:transform .35s;
+}
+.tile:hover{transform:translateY(-5px)}
+.tile:focus-visible{outline:1px solid var(--gold);outline-offset:3px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img{transform:scale(1.06)}                                   /* léger zoom au survol */
+.tile .cap{   /* légende en bas de la vignette */
+  position:absolute;left:0;right:0;bottom:0;padding:54px 18px 16px;
+  display:flex;flex-direction:column;gap:2px;
+  background:linear-gradient(to top,rgba(8,8,10,.8),transparent);
+}
+.tile .cap b{font-family:var(--serif);font-weight:400;font-size:1.3rem;line-height:1.15;color:#fff}
+.tile .cap small{color:rgba(255,255,255,.72);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+
+/* Photo agrandie (s’ouvre quand on touche une vignette) */
+.lb{
+  position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;
+  background:rgba(8,8,10,.94);
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility .4s;
+}
+.lb.on{opacity:1;visibility:visible}
+.lb figure{margin:0;max-width:92vw;text-align:center}
+.lb img{display:block;max-width:92vw;max-height:78vh;margin:0 auto;object-fit:contain}
+.lb figcaption{margin-top:16px;color:rgba(255,255,255,.85);font-family:var(--serif);font-size:1.25rem;letter-spacing:.03em}
+.lb button{position:absolute;background:none;border:0;color:rgba(255,255,255,.8);font-family:var(--serif);font-weight:300;cursor:pointer;transition:color .2s}
+.lb button:hover{color:var(--gold)}
+.lb-x{top:calc(14px + env(safe-area-inset-top,0px));right:18px;font-size:2.6rem;line-height:1}      /* croix */
+.lb-p,.lb-n{top:50%;transform:translateY(-50%);font-size:3.4rem;line-height:1;padding:10px 16px}    /* flèches */
+.lb-p{left:4px}
+.lb-n{right:4px}
+.lb-open{overflow:hidden}
+
+
+/* ==========================================================================
+   9. ÉVÉNEMENTS
+   ========================================================================== */
+.events{max-width:640px;margin:0 auto;text-align:center;color:var(--muted)}
+.events .box{border:1px dashed var(--line);padding:40px 24px;margin-top:10px}
+
+
+/* ==========================================================================
+   10. QUESTIONS FRÉQUENTES (FAQ)
+   L’animation d’ouverture est dans index.js (section 3) et s’applique toute seule
+   à chaque question ajoutée dans index.html.
+   ========================================================================== */
+.faq{max-width:none;padding:0}     /* la largeur est réglée par chaque question, pas par le conteneur */
+/* Chaque question est centrée et a la même largeur (720 px moins les marges),
+   où qu’elle soit placée dans la section : elles sont donc toujours alignées. */
+details{width:min(672px,calc(100% - 48px));margin-left:auto;margin-right:auto;border-bottom:1px solid var(--line);padding:18px 0}
+summary{
+  display:flex;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;
+  font-family:var(--serif);font-size:1.4rem;transition:color .3s;
+}
+summary:hover{color:var(--gold)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--gold);transition:transform .4s cubic-bezier(.4,0,.2,1)}   /* le « + » */
+details.is-open summary::after{transform:rotate(45deg)}                                        /* devient « × » */
+/* Réponse : tout ce qui suit la question est rangé dans .faq-body par index.js
+   (un ou plusieurs paragraphes, listes, liens… tout est accepté). */
+.faq-body{margin:12px 0 0;color:var(--muted);overflow:hidden}
+.faq-body p{margin:0;white-space:pre-line}   /* respecte les retours à la ligne écrits dans index.html */
+.faq-body p + p{margin-top:10px}
+
+
+/* ==========================================================================
+   11. CONTACT
+   ========================================================================== */
+.contact{text-align:center}
+.contact p{color:var(--muted)}
+.contact-lead{margin:18px 0 10px}
+.contact-place{margin-top:22px}
+.contact a.mail{
+  font-family:var(--serif);font-size:clamp(1.4rem,4vw,2.4rem);
+  color:var(--gold);text-decoration:none;border-bottom:1px solid var(--line);
+}
+
+
+/* ==========================================================================
+   12. PIED DE PAGE
+   ========================================================================== */
+footer{padding:30px 0;text-align:center;font-size:.78rem;color:var(--muted);letter-spacing:.08em}
+footer a{margin:0 10px;text-decoration:none}
+
+
+/* ==========================================================================
+   13. VERSION TÉLÉPHONE (écrans étroits)
+   ========================================================================== */
+@media (max-width:900px){       /* tablettes et téléphones : la barre du haut devient un menu */
+  .links{display:none}          /* les liens du haut disparaissent… */
+  .burger{display:block}        /* …remplacés par les 3 traits */
+  .menu{display:flex}           /* menu plein écran disponible */
+}
+@media (max-width:760px){       /* téléphones : mise en page en une colonne */
+  .about{grid-template-columns:1fr;gap:30px}
+  .grid{grid-template-columns:1fr 1fr}
+  section{padding:64px 0}
+}
+@media (max-width:460px){       /* très petits écrans : photos plus compactes */
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .tile .cap{padding:40px 12px 12px}
+  .tile .cap b{font-size:1rem}
+  .tile .cap small{font-size:.58rem;letter-spacing:.14em}
+}
